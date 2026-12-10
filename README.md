@@ -1,5 +1,7 @@
 # BLS12-381 — Constant-Time Addition Chains for Base & Scalar Field Inversion and Square Root
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25039706.svg)](https://doi.org/10.5281/zenodo.25039706)
+
 Author: **VerifyHash** (<https://verifyhash.com>)  
 Date: 2026
 
@@ -61,6 +63,10 @@ python3 verify.py
 ```
 
 Verifies all 5 `.acc` schedules and all 5 `*_steps.txt` index files starting strictly from `{1}`, confirms exact `(S, M)` counts and peak live registers, and checks **100/100** random modular exponentiations per chain (`500/500` total).
+
+## Cite
+
+VerifyHash (2026). *BLS12-381: constant-time addition chains for base- and scalar-field inversion and square root.* Zenodo. <https://doi.org/10.5281/zenodo.25039706>
 
 ## License
 
