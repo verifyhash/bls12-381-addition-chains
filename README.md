@@ -23,6 +23,8 @@ r - 1 = 2^32 * t
 | **`Fr` Inv** `(r - 2)` | `zkcrypto` `300` (`254S + 46M`) | **`292` (`253S + 39M`)** | **`-8` vs `zkcrypto`** | **241.40** *(vs 249.20)* | **271.76** *(vs 279.68)* | **10 / 11** *(320 B)* |
 | **`Fr` Sqrt** `((t - 1) / 2)` | `zkcrypto` `263` (`221S + 42M`) · `gnark` `264` (`217S + 47M`) | **`255` (`220S + 35M`)** | **`-8` vs `zkcrypto` · `-9` vs `gnark`** | **211.00** *(vs 218.80 / 220.60)* | **237.40** *(vs 245.32 / 246.64)* | **10 / 11** *(320 B)* |
 
+**Shorter chain since published:** on 10 December 2026, [additionchains.com](https://additionchains.com/LargeChains.html) (Neill Clift, with his Crouton search program) listed a shorter `Fr` inversion chain built from the curve parameter: `281` (`251S + 30M`), against `292` here. We checked it against `r - 2`, and it passes. The other four chains above are listed there as published here.
+
 ### Upstream reference sources
 - **`supranational/blst`** (commit `4135abf`): `src/recip-addchain.h` (`RECIPROCAL_MOD_BLS12_381_P`, `379S + 81M = 460`) and `src/sqrt-addchain.h` (`RECIP_SQRT_MOD_BLS12_381_P`, `377S + 80M = 457`). Counts obtained by evaluating both macros step by step.
 - **`zkcrypto/bls12_381`** v0.9.2 (crates.io; identical to commit `24f6b89`): `src/chains/fp.rs` (`pow_by_p_minus2`: `382S + 73M`, used by `Fp::invert`; `pow_by_p_plus1_over4`: `381S + 71M`, used by `Fp::sqrt`), `src/chains/p_minus3_over4.rs` (`pow_by_p_minus3_over4`: `381S + 72M`, used by `Fp2::sqrt` and hash-to-G1) and `src/chains/scalar.rs` (`pow_by_q_minus2`: `254S + 46M`; `pow_by_t_minus1_over2`: `221S + 42M`).
