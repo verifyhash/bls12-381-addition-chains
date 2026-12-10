@@ -1,0 +1,50 @@
+{
+  "title": "BLS12-381: constant-time addition chains for base- and scalar-field inversion and square root",
+  "upload_type": "software",
+  "description": "<p>Constant-time addition chains for the five core exponentiations of BLS12-381, p = 0x1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab (381-bit base field) and r = 0x73eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000001 (255-bit scalar field), r - 1 = 2<sup>32</sup>t.</p><p>Fp inversion p-2: 440 = 378 S + 62 M (blst 460 = 379 S + 81 M; zkcrypto/bls12_381 v0.9.2 455 = 382 S + 73 M). Fp inverse square root (p-3)/4: 437 = 375 S + 62 M (blst 457 = 377 S + 80 M; zkcrypto 453 = 381 S + 72 M; gnark-crypto 449 = 374 S + 75 M). Fp square root (p+1)/4: 437 = 375 S + 62 M (zkcrypto 452 = 381 S + 71 M; gnark-crypto 449 = 373 S + 76 M). Fr inversion r-2: 292 = 253 S + 39 M (zkcrypto 300 = 254 S + 46 M). Fr square root (t-1)/2: 255 = 220 S + 35 M (zkcrypto 263 = 221 S + 42 M; gnark-crypto 264 = 217 S + 47 M). Every chain uses fewer squarings and fewer multiplications than the blst and zkcrypto chains for the same exponent.</p><p>Against mmcloughlin/addchain v0.4.0 (addchain search, default settings): 450, 449, 449, 302 and 264 operations; the chains here are 10, 12, 12, 10 and 9 operations shorter. None of these lengths is proved optimal.</p><p>Contents: each chain in addchain-style notation (.acc), as an explicit step index list (*_steps.txt), and a zero-dependency Python verifier (verify.py) that rebuilds every chain from 1, checks operation counts, final exponents and peak live registers, and runs 100 modular checks per chain.</p>",
+  "creators": [
+    {
+      "name": "VerifyHash"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "addition chain",
+    "BLS12-381",
+    "square root",
+    "Fermat inversion",
+    "constant-time",
+    "pairing-friendly curves",
+    "Ethereum",
+    "zcash",
+    "elliptic curve cryptography"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://verifyhash.com/research/bls12-381-addition-chains/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/supranational/blst/tree/4135abfbe72c8451e59ba9f3f5a39e7075eda79b",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/zkcrypto/bls12_381/tree/24f6b89ce9060303f0986ab0f22db423104927cf",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/Consensys/gnark-crypto/tree/e2877ae1b6d32242e73372af127e5cd96d62cc46",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/mmcloughlin/addchain",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "version": "1.0.0"
+}

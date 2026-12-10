@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use these addition chains, please cite them as below."
+title: "BLS12-381: constant-time addition chains for base- and scalar-field inversion and square root"
+type: software
+authors:
+  - name: "VerifyHash"
+    website: "https://verifyhash.com"
+version: "1.0.0"
+date-released: "2026-12-10"
+license: MIT
+repository-code: "https://github.com/verifyhash/bls12-381-addition-chains"
+url: "https://verifyhash.com/research/bls12-381-addition-chains/"
+abstract: "Constant-time addition chains for BLS12-381: Fp inversion 440 = 378 S + 62 M, Fp square root and inverse square root 437 = 375 S + 62 M, Fr inversion 292 = 253 S + 39 M, Fr square root 255 = 220 S + 35 M; fewer squarings and fewer multiplications than the blst and zkcrypto/bls12_381 chains, 9-12 operations shorter than mmcloughlin/addchain v0.4.0; with a zero-dependency Python verifier."
+keywords:
+  - addition chain
+  - BLS12-381
+  - square root
+  - Fermat inversion
+  - constant-time
